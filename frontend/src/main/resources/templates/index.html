@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{includes :: head}"></head>
+
+<body>
+
+<div th:replace="~{home_menu :: mainmenu}"></div>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <span class="badge rounded-pill bg-light text-dark px-3 py-2 mb-4">
+                    <i class="bi bi-geo-alt-fill text-success"></i>
+                    Local Services, Made Simple
+                </span>
+
+                <h1>
+                    Your home deserves
+                    <span class="text-info">expert care.</span>
+                </h1>
+
+                <p class="lead opacity-75 my-4">
+                    Find electricians, plumbers, carpenters and
+                    other skilled professionals. Choose a time
+                    that works for you.
+                </p>
+
+                <div class="d-flex gap-3 flex-wrap">
+                    <a href="#services"
+                       class="btn btn-teal btn-lg rounded-pill px-4">
+                        Explore Services
+                        <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                    <a href="#how-it-works"
+                       class="btn btn-outline-light btn-lg rounded-pill px-4">
+                        How It Works
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-5 text-center">
+                <div class="hero-art" aria-hidden="true">
+                    <i class="bi bi-house-gear-fill"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="search-panel mt-5">
+            <form id="serviceSearchForm" class="row g-3 align-items-end">
+                <div class="col-md-5">
+                    <label class="form-label text-dark fw-semibold">
+                        What service do you need?
+                    </label>
+                    <select class="form-select form-select-lg"
+                            id="serviceCategory" required>
+                        <option value="">Select a service</option>
+                        <option>Electrician</option>
+                        <option>Plumber</option>
+                        <option>Carpenter</option>
+                        <option>Painter</option>
+                        <option>Cleaner</option>
+                        <option>Appliance Repair</option>
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label text-dark fw-semibold">
+                        Your PIN code
+                    </label>
+                    <input type="text"
+                           class="form-control form-control-lg"
+                           id="servicePincode"
+                           placeholder="e.g. 506001"
+                           inputmode="numeric"
+                           pattern="[0-9]{6}"
+                           maxlength="6" required>
+                </div>
+
+                <div class="col-md-3">
+                    <button type="submit"
+                            class="btn btn-teal btn-lg w-100">
+                        <i class="bi bi-search me-2"></i>Search
+                    </button>
+                </div>
+            </form>
+            <p id="searchNotice"
+               class="text-secondary small mb-0 mt-2"
+               role="status" aria-live="polite">
+                Search preview only. Live worker search will be
+                connected after customer login is implemented.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="py-5">
+    <div class="container py-4">
+        <div class="text-center mb-5 reveal">
+            <span class="text-success fw-bold">WHAT WE OFFER</span>
+            <h2 class="section-heading display-6 mt-2">
+                Services for every home
+            </h2>
+            <p class="text-secondary">
+                Explore the professional help available through ServiceConnect.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4 reveal"
+                 th:each="unused : ${#numbers.sequence(1,0)}"
+                 style="display:none"></div>
+
+            <div class="col-md-6 col-lg-4 reveal">
+                <div class="service-card">
+                    <div class="service-icon mb-4">
+                        <i class="bi bi-lightning-charge-fill"></i>
+                    </div>
+                    <h4>Electrician</h4>
+                    <p class="text-secondary">
+                        Wiring, switches, lighting and electrical repairs.
+                    </p>
+                    <a href="#searchNotice" class="text-success fw-semibold">
+                        Explore service <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 reveal">
+                <div class="service-card">
+                    <div class="service-icon mb-4">
+                        <i class="bi bi-droplet-fill"></i>
+                    </div>
+                    <h4>Plumber</h4>
+                    <p class="text-secondary">
+                        Leaks, pipes, taps and bathroom installations.
+                    </p>
+                    <a href="#searchNotice" class="text-success fw-semibold">
+                        Explore service <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 reveal">
+                <div class="service-card">
+                    <div class="service-icon mb-4">
+                        <i class="bi bi-hammer"></i>
+                    </div>
+                    <h4>Carpenter</h4>
+                    <p class="text-secondary">
+                        Furniture assembly, repairs and custom woodwork.
+                    </p>
+                    <a href="#searchNotice" class="text-success fw-semibold">
+                        Explore service <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 reveal">
+                <div class="service-card">
+                    <div class="service-icon mb-4">
+                        <i class="bi bi-brush-fill"></i>
+                    </div>
+                    <h4>Painter</h4>
+                    <p class="text-secondary">
+                        Interior and exterior painting and finishing.
+                    </p>
+                    <a href="#searchNotice" class="text-success fw-semibold">
+                        Explore service <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 reveal">
+                <div class="service-card">
+                    <div class="service-icon mb-4">
+                        <i class="bi bi-stars"></i>
+                    </div>
+                    <h4>Cleaner</h4>
+                    <p class="text-secondary">
+                        Home, kitchen, bathroom and office cleaning.
+                    </p>
+                    <a href="#searchNotice" class="text-success fw-semibold">
+                        Explore service <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4 reveal">
+                <div class="service-card">
+                    <div class="service-icon mb-4">
+                        <i class="bi bi-tools"></i>
+                    </div>
+                    <h4>Appliance Repair</h4>
+                    <p class="text-secondary">
+                        Diagnosis and repair of household appliances.
+                    </p>
+                    <a href="#searchNotice" class="text-success fw-semibold">
+                        Explore service <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works" class="bg-white py-5">
+    <div class="container py-4">
+        <div class="text-center mb-5 reveal">
+            <h2 class="section-heading display-6">
+                How ServiceConnect works
+            </h2>
+            <p class="text-secondary">
+                Four simple steps to getting the help you need.
+            </p>
+        </div>
+
+        <div class="row g-4 text-center">
+            <div class="col-md-3 reveal">
+                <div class="step-number">1</div>
+                <h5>Create an account</h5>
+                <p class="text-secondary">
+                    Register as a customer.
+                </p>
+            </div>
+            <div class="col-md-3 reveal">
+                <div class="step-number">2</div>
+                <h5>Choose a service</h5>
+                <p class="text-secondary">
+                    Tell us what needs fixing.
+                </p>
+            </div>
+            <div class="col-md-3 reveal">
+                <div class="step-number">3</div>
+                <h5>Book your time</h5>
+                <p class="text-secondary">
+                    Pick a date and available slot.
+                </p>
+            </div>
+            <div class="col-md-3 reveal">
+                <div class="step-number">4</div>
+                <h5>Get matched</h5>
+                <p class="text-secondary">
+                    Our system assigns an eligible worker.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WORKER CALL TO ACTION -->
+<section class="py-5">
+    <div class="container">
+        <div class="worker-banner p-4 p-md-5 reveal">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <span class="text-info fw-bold">
+                        FOR SERVICE PROFESSIONALS
+                    </span>
+                    <h2 class="fw-bold mt-2">
+                        Your skills deserve more opportunities.
+                    </h2>
+                    <p class="opacity-75 mb-0">
+                        Join ServiceConnect, manage your availability
+                        and receive eligible service assignments
+                        after verification and approval.
+                    </p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a th:href="@{/register}"
+                       class="btn btn-light btn-lg rounded-pill px-4">
+                        Join as a Worker
+                        <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div th:replace="~{footer :: footer}"></div>
+<div th:replace="~{includes :: scripts}"></div>
+
+<script>
+    document.getElementById('serviceSearchForm')
+        .addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            const category =
+                document.getElementById('serviceCategory').value;
+            const pincode =
+                document.getElementById('servicePincode').value;
+
+            document.getElementById('searchNotice').textContent =
+                'You selected ' + category + ' in PIN ' + pincode +
+                '. Live search will be enabled after we connect the API.';
+        });
+</script>
+
+</body>
+</html>

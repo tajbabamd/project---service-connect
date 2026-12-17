@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{includes :: head}"></head>
+
+<body>
+
+<div th:replace="~{worker_menu :: workermenu}"></div>
+
+<main class="container py-5">
+
+    <div class="mb-4">
+        <h1 class="fw-bold">
+            Worker Dashboard
+        </h1>
+
+        <p class="text-secondary">
+            Manage your ServiceConnect work profile,
+            availability and appointments.
+        </p>
+    </div>
+
+    <div th:if="${success}"
+         class="alert alert-success"
+         th:text="${success}">
+    </div>
+
+    <div th:if="${error}"
+         class="alert alert-danger"
+         th:text="${error}">
+    </div>
+
+    <div th:if="${profile != null}">
+
+        <div class="card border-0 shadow-sm rounded-4 mb-4">
+
+            <div class="card-body p-4">
+
+                <h2 class="h4">
+                    Welcome,
+                    <span th:text="${profile.fullName}">
+                        Worker
+                    </span>
+                </h2>
+
+                <p class="mb-1">
+                    <strong>Email:</strong>
+                    <span th:text="${profile.email}"></span>
+                </p>
+
+                <p class="mb-1">
+                    <strong>Mobile:</strong>
+                    <span th:text="${profile.mobile}"></span>
+                </p>
+
+                <p class="mb-1">
+                    <strong>Location:</strong>
+                    <span th:text="${profile.city}"></span>,
+                    <span th:text="${profile.state}"></span>
+                    <span th:text="${profile.pincode}"></span>
+                </p>
+
+                <p class="mb-1">
+                    <strong>Experience:</strong>
+                    <span th:text="${profile.experienceYears}"></span>
+                    years
+                </p>
+
+                <p class="mb-1">
+                    <strong>Description:</strong>
+                    <span th:text="${profile.description}"></span>
+                </p>
+
+                <hr>
+
+                <p class="mb-2">
+                    <strong>Verification Status:</strong>
+
+                    <span class="badge text-bg-secondary"
+                          th:text="${profile.verificationStatus}">
+                        PENDING
+                    </span>
+                </p>
+
+                <p class="mb-3">
+                    <strong>Availability Status:</strong>
+
+                    <span class="badge text-bg-primary"
+                          th:text="${profile.availabilityStatus}">
+                        UNAVAILABLE
+                    </span>
+                </p>
+
+                <div class="alert alert-warning"
+                     th:if="${profile.verificationStatus == 'PENDING'}">
+
+                    Your worker registration is awaiting
+                    administrator approval.
+
+                    You may manage your details and upload
+                    verification documents, but you cannot
+                    become available until approval.
+
+                </div>
+
+                <div class="alert alert-danger"
+                     th:if="${profile.verificationStatus == 'REJECTED'}">
+
+                    Verification was rejected.
+
+                    <div th:if="${profile.rejectionReason != null}">
+                        Reason:
+                        <span th:text="${profile.rejectionReason}"></span>
+                    </div>
+
+                </div>
+
+                <h3 class="h5 mt-4">
+                    Update Availability Status
+                </h3>
+
+                <form th:action="@{/worker/status}"
+                      method="post"
+                      class="row g-3 align-items-end">
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            My Current Status
+                        </label>
+
+                        <select class="form-select"
+                                name="availabilityStatus">
+
+                            <option value="UNAVAILABLE"
+                                    th:selected="${profile.availabilityStatus == 'UNAVAILABLE'}">
+                                UNAVAILABLE
+                            </option>
+
+                            <option value="AVAILABLE"
+                                    th:if="${profile.verificationStatus == 'APPROVED'}"
+                                    th:selected="${profile.availabilityStatus == 'AVAILABLE'}">
+                                AVAILABLE
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <button type="submit"
+                                class="btn btn-teal">
+                            Update Status
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- DASHBOARD LINKS -->
+    <div class="row g-4">
+
+        <div class="col-md-4">
+
+            <div class="card h-100 border-0 shadow-sm rounded-4">
+
+                <div class="card-body p-4">
+
+                    <i class="bi bi-tools fs-1 text-primary"></i>
+
+                    <h4 class="mt-3">
+                        Skills and Service Areas
+                    </h4>
+
+                    <p class="text-secondary">
+                        Add your skills and choose the
+                        areas where you provide services.
+                    </p>
+
+                    <a th:href="@{/worker/manage#skills}"
+                       class="btn btn-outline-primary">
+                        Manage Skills
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card h-100 border-0 shadow-sm rounded-4">
+
+                <div class="card-body p-4">
+
+                    <i class="bi bi-calendar-week fs-1 text-primary"></i>
+
+                    <h4 class="mt-3">
+                        Availability and Time Off
+                    </h4>
+
+                    <p class="text-secondary">
+                        Set weekly working hours and
+                        manage your leave periods.
+                    </p>
+
+                    <a th:href="@{/worker/manage#schedules}"
+                       class="btn btn-outline-primary">
+                        Manage Schedule
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card h-100 border-0 shadow-sm rounded-4">
+
+                <div class="card-body p-4">
+
+                    <i class="bi bi-briefcase fs-1 text-primary"></i>
+
+                    <h4 class="mt-3">
+                        Assigned Bookings
+                    </h4>
+
+                    <p class="text-secondary">
+                        View jobs assigned to you,
+                        start work and mark jobs complete.
+                    </p>
+
+                    <a th:href="@{/worker/bookings}"
+                       class="btn btn-teal">
+                        View Jobs
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+<div th:replace="~{footer :: footer}"></div>
+<div th:replace="~{includes :: scripts}"></div>
+
+</body>
+</html>

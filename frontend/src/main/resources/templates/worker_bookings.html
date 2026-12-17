@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{includes :: head}"></head>
+
+<body>
+
+<div th:replace="~{worker_menu :: workermenu}"></div>
+
+<main class="container py-5">
+
+    <div class="d-flex flex-wrap justify-content-between
+                align-items-center gap-3 mb-4">
+
+        <div>
+            <h1 class="fw-bold">My Assigned Bookings</h1>
+
+            <p class="text-secondary">
+                View appointments and update job progress.
+            </p>
+        </div>
+
+        <a th:href="@{/worker/dashboard}"
+           class="btn btn-outline-primary">
+            Back to Dashboard
+        </a>
+    </div>
+
+    <div th:if="${success}"
+         class="alert alert-success"
+         th:text="${success}">
+    </div>
+
+    <div th:if="${error}"
+         class="alert alert-danger"
+         th:text="${error}">
+    </div>
+
+    <div class="alert alert-info"
+         th:if="${bookings == null or #lists.isEmpty(bookings)}">
+        You have no assigned bookings yet.
+    </div>
+
+    <div class="row g-3">
+
+        <div class="col-md-6"
+             th:each="booking : ${bookings}">
+
+            <div class="card h-100 border-0 shadow-sm rounded-4">
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between
+                                align-items-center gap-2 mb-3">
+
+                        <h2 class="h5 mb-0">
+                            Booking #
+                            <span th:text="${booking.bookingId}">1</span>
+                        </h2>
+
+                        <span class="badge"
+                              th:classappend="${booking.overdue == true}
+                                  ? 'text-bg-danger'
+                                  : (${booking.bookingStatus == 'COMPLETED'}
+                                      ? 'text-bg-success'
+                                      : 'text-bg-secondary')"
+                              th:text="${booking.bookingStatus}">
+                            ASSIGNED
+                        </span>
+                    </div>
+
+                    <div class="alert alert-danger"
+                         role="alert"
+                         th:if="${booking.overdue == true}">
+
+                        <strong>Appointment overdue</strong>
+
+                        <p class="mb-0 mt-2">
+                            The assigned appointment time period has ended,
+                            and the worker has not marked this work as
+                            completed.
+                        </p>
+                    </div>
+
+                    <p>
+                        <strong>Booking Date:</strong>
+                        <span th:text="${booking.bookingDate}"></span>
+                    </p>
+
+                    <p>
+                        <strong>Start Time:</strong>
+                        <span th:text="${booking.startTime}"></span>
+                    </p>
+
+                    <p>
+                        <strong>End Time:</strong>
+                        <span th:text="${booking.endTime}"></span>
+                    </p>
+
+                    <p>
+                        <strong>Category ID:</strong>
+                        <span th:text="${booking.categoryId}"></span>
+                    </p>
+
+                    <p>
+                        <strong>Customer Address ID:</strong>
+                        <span th:text="${booking.addressId}"></span>
+                    </p>
+
+                    <hr>
+
+                    <a class="btn btn-outline-primary btn-sm mb-3"
+                       th:href="@{/worker/bookings/{id}/details(
+                           id=${booking.bookingId})}">
+                        <i class="bi bi-eye"></i>
+                        View Details
+                    </a>
+
+                    <form th:if="${booking.bookingStatus == 'ASSIGNED'
+                                  and booking.overdue != true}"
+                          th:action="@{/worker/bookings/{id}/start(
+                              id=${booking.bookingId})}"
+                          method="post"
+                          onsubmit="return confirm('Start this job now?');">
+
+                        <button type="submit"
+                                class="btn btn-teal">
+                            Start Job
+                        </button>
+
+                        <p class="text-secondary small mt-2">
+                            You can start only during the
+                            scheduled appointment time.
+                        </p>
+                    </form>
+
+                    <form th:if="${booking.bookingStatus == 'IN_PROGRESS'}"
+                          th:action="@{/worker/bookings/{id}/complete(
+                              id=${booking.bookingId})}"
+                          method="post"
+                          onsubmit="return confirm('Mark job as completed?');">
+
+                        <button type="submit"
+                                class="btn btn-success">
+                            Complete Job
+                        </button>
+                    </form>
+
+                    <p th:if="${booking.bookingStatus == 'COMPLETED'}"
+                       class="text-success fw-semibold">
+                        <i class="bi bi-check-circle"></i>
+                        Job completed.
+                    </p>
+
+                    <p th:if="${booking.bookingStatus == 'CANCELLED'}"
+                       class="text-danger fw-semibold">
+                        This booking was cancelled.
+                    </p>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<div th:replace="~{footer :: footer}"></div>
+<div th:replace="~{includes :: scripts}"></div>
+
+</body>
+</html>

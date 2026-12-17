@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{includes :: head}"></head>
+
+<body>
+
+	<div th:replace="~{home_menu :: mainmenu}"></div>
+
+	<main class="container py-5">
+
+		<div class="row justify-content-center">
+
+			<div class="col-md-7 col-lg-5">
+
+				<div class="card shadow border-0 rounded-4">
+
+					<div class="card-body p-4 p-md-5">
+
+
+						<h2 class="text-center fw-bold mb-2">
+							ServiceConnect Login
+						</h2>
+
+						<p class="text-center text-secondary mb-4">
+							Login as a Customer or Service Provider
+						</p>
+
+
+						<p class="text-center text-secondary mb-4">
+							Welcome back to ServiceConnect
+						</p>
+
+						<div th:if="${error}" class="alert alert-danger" th:text="${error}">
+						</div>
+
+						<div th:if="${param.logout != null}" class="alert alert-success">
+							Logged out successfully.
+						</div>
+
+
+						<div th:if="${param.expired != null}" class="alert alert-warning">
+
+							Your login has expired.
+							Please sign in again.
+
+						</div>
+
+
+						<form th:action="@{/login}" method="post">
+
+							<div class="mb-3">
+
+								<label class="form-label" for="email">
+									Email Address
+								</label>
+
+								<input type="email" class="form-control" id="email" name="email" required>
+
+							</div>
+
+							<div class="mb-4">
+
+								<label class="form-label" for="password">
+									Password
+								</label>
+
+								<input type="password" class="form-control" id="password" name="password" required>
+
+							</div>
+
+							<button type="submit" class="btn btn-teal w-100">
+								Login
+							</button>
+
+						</form>
+
+						<p class="text-center mt-4">
+							Don't have an account?
+							<a th:href="@{/register/customer}">
+								Register here
+							</a>
+						</p>
+
+					</div>
+
+				</div>
+
+			</div>
+
+		</div>
+
+	</main>
+
+	<div th:replace="~{footer :: footer}"></div>
+	<div th:replace="~{includes :: scripts}"></div>
+
+</body>
+
+</html>

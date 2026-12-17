@@ -1,0 +1,636 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{includes :: head}"></head>
+
+<body>
+
+<div th:replace="~{worker_menu :: workermenu}"></div>
+
+<main class="container py-5">
+
+    <h1 class="fw-bold mb-2">
+        Manage My Work
+    </h1>
+
+    <p class="text-secondary mb-4">
+        Update your skills, work locations,
+        weekly schedules and verification documents.
+    </p>
+
+    <div th:if="${success}"
+         class="alert alert-success"
+         th:text="${success}">
+    </div>
+
+    <div th:if="${error}"
+         class="alert alert-danger"
+         th:text="${error}">
+    </div>
+
+    <!-- =================================== -->
+    <!-- 1. WORKER SKILLS -->
+    <!-- =================================== -->
+
+    <section id="skills"
+             class="card border-0 shadow-sm rounded-4 mb-4">
+
+        <div class="card-body p-4">
+
+            <h2 class="h4 mb-3">
+                1. My Skills
+            </h2>
+
+            <form th:action="@{/worker/skills}"
+                  method="post">
+
+                <div class="row g-3">
+
+                    <div class="col-md-5">
+
+                        <label class="form-label">
+                            Service Category
+                        </label>
+
+                        <select class="form-select"
+                                name="categoryId"
+                                required>
+
+                            <option value="">
+                                Select Category
+                            </option>
+
+                            <option th:each="category : ${categories}"
+                                    th:value="${category.categoryId}"
+                                    th:text="${category.categoryName}">
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-7">
+
+                        <label class="form-label">
+                            Skill Description
+                        </label>
+
+                        <input class="form-control"
+                               name="skillDescription"
+                               maxlength="255"
+                               placeholder="Example: Home electrical wiring">
+
+                    </div>
+
+                </div>
+
+                <button class="btn btn-teal mt-3"
+                        type="submit">
+                    Add Skill
+                </button>
+
+            </form>
+
+            <hr>
+
+            <h3 class="h6">
+                My Registered Skills
+            </h3>
+
+            <p class="text-secondary"
+               th:if="${#lists.isEmpty(skills)}">
+                No skills added yet.
+            </p>
+
+            <div class="border rounded p-3 mb-2"
+                 th:each="skill : ${skills}">
+
+                <strong th:text="${skill.categoryName}">
+                    Electrician
+                </strong>
+
+                <p class="mb-2 text-secondary"
+                   th:text="${skill.skillDescription}">
+                    Skill Description
+                </p>
+
+                <form th:action="@{/worker/skills/{id}/delete(id=${skill.workerSkillId})}"
+                      method="post"
+                      onsubmit="return confirm('Remove this skill?');">
+
+                    <button type="submit"
+                            class="btn btn-outline-danger btn-sm">
+                        Remove Skill
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =================================== -->
+    <!-- 2. SERVICE AREAS -->
+    <!-- =================================== -->
+
+    <section id="areas"
+             class="card border-0 shadow-sm rounded-4 mb-4">
+
+        <div class="card-body p-4">
+
+            <h2 class="h4 mb-3">
+                2. Service Areas
+            </h2>
+
+            <form th:action="@{/worker/areas}"
+                  method="post">
+
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+
+                        <label class="form-label">
+                            City
+                        </label>
+
+                        <input class="form-control"
+                               name="city"
+                               maxlength="100"
+                               required>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label class="form-label">
+                            State
+                        </label>
+
+                        <input class="form-control"
+                               name="state"
+                               maxlength="100"
+                               required>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label class="form-label">
+                            PIN Code
+                        </label>
+
+                        <input class="form-control"
+                               name="pincode"
+                               inputmode="numeric"
+                               pattern="[0-9]{6}"
+                               maxlength="6"
+                               required>
+
+                    </div>
+
+                </div>
+
+                <button class="btn btn-teal mt-3"
+                        type="submit">
+                    Add Service Area
+                </button>
+
+            </form>
+
+            <hr>
+
+            <p class="text-secondary"
+               th:if="${#lists.isEmpty(areas)}">
+                No service areas saved.
+            </p>
+
+            <div class="border rounded p-3 mb-2"
+                 th:each="area : ${areas}">
+
+                <strong>
+                    <span th:text="${area.city}"></span>,
+                    <span th:text="${area.state}"></span>
+                </strong>
+
+                <p class="mb-2">
+                    PIN:
+                    <span th:text="${area.pincode}"></span>
+                </p>
+
+                <form th:action="@{/worker/areas/{id}/delete(id=${area.serviceAreaId})}"
+                      method="post"
+                      onsubmit="return confirm('Remove this service area?');">
+
+                    <button type="submit"
+                            class="btn btn-outline-danger btn-sm">
+                        Remove Area
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =================================== -->
+    <!-- 3. WEEKLY AVAILABILITY -->
+    <!-- =================================== -->
+
+    <section id="schedules"
+             class="card border-0 shadow-sm rounded-4 mb-4">
+
+        <div class="card-body p-4">
+
+            <h2 class="h4 mb-3">
+                3. Weekly Working Hours
+            </h2>
+
+            <p class="text-secondary">
+                Choose the days and times you normally work.
+                All times use India local time.
+            </p>
+
+            <form th:action="@{/worker/schedules}"
+                  method="post">
+
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+
+                        <label class="form-label">
+                            Day of Week
+                        </label>
+
+                        <select name="dayOfWeek"
+                                class="form-select"
+                                required>
+
+                            <option value="1">Monday</option>
+                            <option value="2">Tuesday</option>
+                            <option value="3">Wednesday</option>
+                            <option value="4">Thursday</option>
+                            <option value="5">Friday</option>
+                            <option value="6">Saturday</option>
+                            <option value="7">Sunday</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label class="form-label">
+                            Start Time
+                        </label>
+
+                        <input type="time"
+                               name="startTime"
+                               class="form-control"
+                               required>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label class="form-label">
+                            End Time
+                        </label>
+
+                        <input type="time"
+                               name="endTime"
+                               class="form-control"
+                               required>
+
+                    </div>
+
+                </div>
+
+                <button class="btn btn-teal mt-3"
+                        type="submit">
+                    Add Working Hours
+                </button>
+
+            </form>
+
+            <hr>
+
+            <p class="text-secondary"
+               th:if="${#lists.isEmpty(schedules)}">
+                No weekly schedule added.
+            </p>
+
+            <div class="border rounded p-3 mb-2"
+                 th:each="schedule : ${schedules}">
+
+                <strong>
+                    Day:
+                    <span th:text="${schedule.dayOfWeek}"></span>
+                </strong>
+
+                <p class="mb-2">
+
+                    <span th:text="${schedule.startTime}"></span>
+                    –
+                    <span th:text="${schedule.endTime}"></span>
+
+                </p>
+
+                <p class="small text-secondary">
+                    Day 1 = Monday, Day 7 = Sunday
+                </p>
+
+                <form th:action="@{/worker/schedules/{id}/delete(id=${schedule.availabilityId})}"
+                      method="post"
+                      onsubmit="return confirm('Remove working hours?');">
+
+                    <button class="btn btn-outline-danger btn-sm"
+                            type="submit">
+                        Remove Schedule
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =================================== -->
+    <!-- 4. TIME OFF -->
+    <!-- =================================== -->
+
+    <section id="time-off"
+             class="card border-0 shadow-sm rounded-4 mb-4">
+
+        <div class="card-body p-4">
+
+            <h2 class="h4 mb-3">
+                4. Time Off / Leave
+            </h2>
+
+            <p class="text-secondary">
+                Add a period when you cannot accept work.
+                Time off cannot overlap with assigned jobs.
+            </p>
+
+            <form th:action="@{/worker/time-off}"
+                  method="post">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Leave Start
+                        </label>
+
+                        <input type="datetime-local"
+                               name="startDatetime"
+                               class="form-control"
+                               required>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Leave End
+                        </label>
+
+                        <input type="datetime-local"
+                               name="endDatetime"
+                               class="form-control"
+                               required>
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <label class="form-label">
+                            Reason
+                        </label>
+
+                        <input class="form-control"
+                               name="reason"
+                               maxlength="255"
+                               placeholder="Example: Personal leave">
+
+                    </div>
+
+                </div>
+
+                <button class="btn btn-teal mt-3"
+                        type="submit">
+                    Add Time Off
+                </button>
+
+            </form>
+
+            <hr>
+
+            <p class="text-secondary"
+               th:if="${#lists.isEmpty(timeOff)}">
+                No time-off periods recorded.
+            </p>
+
+            <div class="border rounded p-3 mb-2"
+                 th:each="leave : ${timeOff}">
+
+                <p class="mb-1">
+                    <strong>From:</strong>
+                    <span th:text="${leave.startDatetime}"></span>
+                </p>
+
+                <p class="mb-1">
+                    <strong>To:</strong>
+                    <span th:text="${leave.endDatetime}"></span>
+                </p>
+
+                <p class="mb-2">
+                    <strong>Reason:</strong>
+                    <span th:text="${leave.reason}"></span>
+                </p>
+
+                <form th:action="@{/worker/time-off/{id}/delete(id=${leave.timeOffId})}"
+                      method="post"
+                      onsubmit="return confirm('Remove time off?');">
+
+                    <button type="submit"
+                            class="btn btn-outline-danger btn-sm">
+                        Remove Time Off
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- =================================== -->
+    <!-- 5. VERIFICATION DOCUMENTS -->
+    <!-- =================================== -->
+
+    <section id="documents"
+             class="card border-0 shadow-sm rounded-4 mb-4">
+
+        <div class="card-body p-4">
+
+            <h2 class="h4 mb-3">
+                5. Identity Verification
+            </h2>
+
+            <p class="text-secondary">
+                Upload a document for administrator review.
+                Supported formats: PDF, JPEG and PNG.
+                Maximum file size: 5 MB.
+            </p>
+
+            <div class="alert alert-info small">
+                For development testing, use a synthetic
+                document rather than your real Aadhaar card.
+                Do not enter a full Aadhaar number.
+            </div>
+
+            <form th:action="@{/worker/documents}"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Document Type
+                        </label>
+
+                        <select class="form-select"
+                                id="documentType"
+                                name="documentType"
+                                required>
+
+                            <option value="AADHAAR">
+                                Aadhaar
+                            </option>
+
+                            <option value="OTHER_ID">
+                                Other Identity Document
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Aadhaar Last Four Digits
+                            (only for Aadhaar)
+                        </label>
+
+                        <input class="form-control"
+                               id="aadhaarLastFour"
+                               name="aadhaarLastFour"
+                               pattern="[0-9]{4}"
+                               maxlength="4"
+                               placeholder="Example: 1234">
+
+                    </div>
+
+                    <div class="col-12">
+
+                        <label class="form-label">
+                            Choose Document
+                        </label>
+
+                        <input type="file"
+                               class="form-control"
+                               name="file"
+                               accept=".pdf,.jpg,.jpeg,.png"
+                               required>
+
+                    </div>
+
+                </div>
+
+                <button type="submit"
+                        class="btn btn-teal mt-3">
+                    Upload Document
+                </button>
+
+            </form>
+
+            <hr>
+
+            <h3 class="h6">
+                Uploaded Documents
+            </h3>
+
+            <p class="text-secondary"
+               th:if="${#lists.isEmpty(documents)}">
+                No documents uploaded yet.
+            </p>
+
+            <div class="border rounded p-3 mb-2"
+                 th:each="document : ${documents}">
+
+                <p class="mb-1">
+                    <strong>Document:</strong>
+                    <span th:text="${document.documentType}"></span>
+                </p>
+
+                <p class="mb-1">
+                    <strong>Document ID:</strong>
+                    <span th:text="${document.documentId}"></span>
+                </p>
+
+                <p class="mb-0">
+                    <strong>Status:</strong>
+                    <span class="badge text-bg-secondary"
+                          th:text="${document.documentStatus}">
+                        PENDING
+                    </span>
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<div th:replace="~{footer :: footer}"></div>
+<div th:replace="~{includes :: scripts}"></div>
+
+<script>
+    const documentType = document.getElementById("documentType");
+    const aadhaarLastFour =
+        document.getElementById("aadhaarLastFour");
+
+    function updateAadhaarField() {
+
+        if (documentType.value === "AADHAAR") {
+            aadhaarLastFour.disabled = false;
+        } else {
+            aadhaarLastFour.value = "";
+            aadhaarLastFour.disabled = true;
+        }
+    }
+
+    documentType.addEventListener(
+        "change", updateAadhaarField
+    );
+
+    updateAadhaarField();
+</script>
+
+</body>
+</html>

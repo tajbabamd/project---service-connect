@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{includes :: head}"></head>
+
+<body>
+
+<div th:replace="~{customer_menu :: customermenu}"></div>
+
+<main class="container py-5">
+
+    <div class="mb-4">
+
+        <h1 class="fw-bold">
+            Find Available Workers
+        </h1>
+
+        <p class="text-secondary">
+            Choose your service location, work type,
+            and appointment time.
+        </p>
+
+    </div>
+
+    <!-- Error and success messages -->
+    <div th:if="${error}"
+         class="alert alert-danger"
+         role="alert"
+         th:text="${error}">
+    </div>
+
+    <div th:if="${success}"
+         class="alert alert-success"
+         role="status"
+         th:text="${success}">
+    </div>
+
+    <!-- Address warning -->
+    <div class="alert alert-warning"
+         th:if="${addresses == null or #lists.isEmpty(addresses)}">
+
+        First add a service address in
+
+        <a th:href="@{/customer/addresses}">
+            My Addresses
+        </a>.
+
+    </div>
+
+    <!-- Category warning -->
+    <div class="alert alert-warning"
+         th:if="${categories == null or #lists.isEmpty(categories)}">
+
+        There are no active service categories yet.
+        Ask an administrator to set up categories.
+
+    </div>
+
+    <!-- WORKER SEARCH FORM -->
+    <div class="card border-0 shadow-sm rounded-4 mb-4">
+
+        <div class="card-body p-4">
+
+            <h2 class="h5 mb-3">
+                Search Workers
+            </h2>
+
+            <form th:action="@{/customer/workers/search}"
+                  method="get">
+
+                <div class="row g-3">
+
+                    <div class="col-lg-6">
+
+                        <label class="form-label"
+                               for="addressId">
+                            Service Address
+                        </label>
+
+                        <select class="form-select"
+                                id="addressId"
+                                name="addressId"
+                                required>
+
+                            <option value="">
+                                Choose an address
+                            </option>
+
+                            <option th:each="address : ${addresses}"
+                                    th:value="${address.addressId}"
+                                    th:text="${address.addressLine + ', ' + address.pincode}"
+                                    th:selected="${selectedAddressId != null and selectedAddressId == address.addressId}">
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-lg-6">
+
+                        <label class="form-label"
+                               for="categoryId">
+                            Service Category
+                        </label>
+
+                        <select class="form-select"
+                                id="categoryId"
+                                name="categoryId"
+                                required>
+
+                            <option value="">
+                                Choose a service
+                            </option>
+
+                            <option th:each="category : ${categories}"
+                                    th:value="${category.categoryId}"
+                                    th:text="${category.categoryName}"
+                                    th:selected="${selectedCategoryId != null and selectedCategoryId == category.categoryId}">
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label class="form-label"
+                               for="start">
+                            Start Date and Time (India)
+                        </label>
+
+                        <input class="form-control"
+                               id="start"
+                               type="datetime-local"
+                               name="start"
+                               th:value="${start}"
+                               required>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label class="form-label"
+                               for="end">
+                            End Date and Time (India)
+                        </label>
+
+                        <input class="form-control"
+                               id="end"
+                               type="datetime-local"
+                               name="end"
+                               th:value="${end}"
+                               required>
+
+                    </div>
+
+                </div>
+
+                <button class="btn btn-teal mt-3"
+                        type="submit"
+                        th:disabled="${#lists.isEmpty(addresses) or #lists.isEmpty(categories)}">
+
+                    Search Available Workers
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- SEARCH RESULTS -->
+    <section th:if="${searched}">
+
+        <h2 class="h4 mb-3">
+            Search Results
+        </h2>
+
+        <div th:if="${#lists.isEmpty(workers)}"
+             class="alert alert-info">
+
+            No worker is currently eligible for
+            that exact time, service, and PIN code.
+
+            You may choose another time or submit
+            a booking that may remain unassigned.
+
+        </div>
+
+        <div class="row g-3"
+             th:if="${!#lists.isEmpty(workers)}">
+
+            <div class="col-md-6 col-lg-4"
+                 th:each="worker : ${workers}">
+
+                <div class="card h-100 border-0 shadow-sm rounded-4">
+
+                    <div class="card-body p-4">
+
+                        <i class="bi bi-person-badge fs-2 text-primary"></i>
+
+                        <h3 class="h5 mt-3"
+                            th:text="${worker.fullName}">
+                            Worker Name
+                        </h3>
+
+                        <p class="text-secondary mb-1">
+
+                            Worker ID:
+
+                            <span th:text="${worker.workerId}">
+                                1
+                            </span>
+
+                        </p>
+
+                        <p class="text-secondary mb-1">
+
+                            Experience:
+
+                            <span th:text="${worker.experienceYears}">
+                                0
+                            </span>
+
+                            years
+
+                        </p>
+
+                        <p class="text-secondary"
+                           th:text="${worker.skillDescription}">
+                            Skill details
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- BOOKING FORM -->
+        <div class="card border-0 shadow-sm rounded-4 mt-4">
+
+            <div class="card-body p-4">
+
+                <h2 class="h5">
+                    Book This Appointment
+                </h2>
+
+                <p class="text-secondary small">
+
+                    Worker search is informational.
+                    The backend selects an eligible worker
+                    automatically when a booking is submitted.
+
+                    The booking may remain UNASSIGNED
+                    if no worker is available.
+
+                </p>
+
+                <form th:action="@{/customer/bookings}"
+                      method="post">
+
+                    <input type="hidden"
+                           name="addressId"
+                           th:value="${selectedAddressId}">
+
+                    <input type="hidden"
+                           name="categoryId"
+                           th:value="${selectedCategoryId}">
+
+                    <input type="hidden"
+                           name="bookingDate"
+                           th:value="${bookingDate}">
+
+                    <input type="hidden"
+                           name="startTime"
+                           th:value="${bookingStartTime}">
+
+                    <input type="hidden"
+                           name="endTime"
+                           th:value="${bookingEndTime}">
+
+                    <label class="form-label"
+                           for="serviceDescription">
+
+                        Describe the Work You Need
+
+                    </label>
+
+                    <textarea id="serviceDescription"
+                              name="serviceDescription"
+                              class="form-control"
+                              rows="3"
+                              maxlength="255"
+                              required
+                              placeholder="Example: Bedroom ceiling fan is not working">
+                    </textarea>
+
+                    <button class="btn btn-teal mt-3"
+                            type="submit">
+
+                        Confirm Booking Request
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<div th:replace="~{footer :: footer}"></div>
+
+<div th:replace="~{includes :: scripts}"></div>
+
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{includes :: head}"></head>
+
+<body>
+
+<th:block th:if="${role == 'CUSTOMER'}">
+    <div th:replace="~{customer_menu :: customermenu}"></div>
+</th:block>
+
+<th:block th:if="${role == 'WORKER'}">
+    <div th:replace="~{worker_menu :: workermenu}"></div>
+</th:block>
+
+<th:block th:if="${role == 'ADMIN'}">
+    <div th:replace="~{admin_menu :: adminmenu}"></div>
+</th:block>
+
+<main class="container py-5">
+
+    <div class="d-flex flex-wrap justify-content-between
+                align-items-center gap-3 mb-4">
+
+        <div>
+            <h1 class="fw-bold">Booking Details</h1>
+
+            <p class="text-secondary mb-0">
+                Latest information from the ServiceConnect backend.
+            </p>
+        </div>
+
+        <a class="btn btn-outline-primary"
+           th:href="${returnPath}">
+            Back to Bookings
+        </a>
+    </div>
+
+    <div class="alert alert-danger"
+         role="alert"
+         th:if="${error}"
+         th:text="${error}">
+    </div>
+
+    <div class="card shadow-sm border-0 rounded-4"
+         th:if="${booking != null}">
+
+        <div class="card-body p-4 p-md-5">
+
+            <div class="d-flex flex-wrap justify-content-between
+                        gap-3 mb-4">
+
+                <h2 class="h4 mb-0">
+                    Booking #
+                    <span th:text="${booking.bookingId}">1</span>
+                </h2>
+
+                <span class="badge fs-6"
+                      th:classappend="${booking.overdue == true}
+                          ? 'text-bg-danger'
+                          : (${booking.bookingStatus == 'COMPLETED'}
+                              ? 'text-bg-success' : 'text-bg-primary')"
+                      th:text="${booking.bookingStatus}">
+                    ASSIGNED
+                </span>
+            </div>
+
+            <div class="alert alert-danger"
+                 role="alert"
+                 th:if="${booking.overdue == true}">
+
+                <strong>Appointment overdue</strong>
+
+                <p class="mb-0 mt-2">
+                    The assigned appointment time period has ended,
+                    and the worker has not marked this work as completed.
+                </p>
+            </div>
+
+            <h3 class="h5">Service Information</h3>
+
+            <p>
+                <strong>Category:</strong>
+                <span th:text="${booking.categoryName}">
+                    Electrician
+                </span>
+            </p>
+
+            <p>
+                <strong>Description:</strong>
+                <span th:text="${booking.serviceDescription ?: 'Not provided'}">
+                    Service description
+                </span>
+            </p>
+
+            <p>
+                <strong>Date:</strong>
+                <span th:text="${booking.bookingDate}"></span>
+            </p>
+
+            <p>
+                <strong>Appointment:</strong>
+                <span th:text="${booking.startTime}"></span>
+                –
+                <span th:text="${booking.endTime}"></span>
+
+                <span class="text-secondary">
+                    (India local time)
+                </span>
+            </p>
+
+            <hr>
+
+            <h3 class="h5">People</h3>
+
+            <p>
+                <strong>Customer:</strong>
+                <span th:text="${booking.customerName}"></span>
+            </p>
+
+            <p>
+                <strong>Assigned Worker:</strong>
+                <span th:text="${booking.workerName ?: 'Not assigned yet'}">
+                </span>
+            </p>
+
+            <div class="alert alert-info"
+                 th:if="${role == 'CUSTOMER'
+                          and booking.workerMobile != null
+                          and !#strings.isEmpty(booking.workerMobile)}">
+
+                <h4 class="h6 fw-bold">
+                    Assigned Worker's Contact
+                </h4>
+
+                <p class="mb-2">
+                    <strong>Mobile:</strong>
+
+                    <a th:href="${'tel:' + booking.workerMobile}"
+                       th:text="${booking.workerMobile}">
+                    </a>
+                </p>
+
+                <p class="mb-0">
+                    Please contact the worker shortly before your
+                    appointment—for example, 30 minutes to 2 hours
+                    before the scheduled start—to confirm arrival.
+                    Use this number for coordination about this booking.
+                </p>
+            </div>
+
+            <hr>
+
+            <h3 class="h5">Service Address</h3>
+
+            <p class="mb-1"
+               th:text="${booking.addressLine}">
+            </p>
+
+            <p class="mb-1"
+               th:if="${booking.area != null
+                        and !#strings.isEmpty(booking.area)}"
+               th:text="${booking.area}">
+            </p>
+
+            <p>
+                <span th:text="${booking.city}"></span>,
+                <span th:text="${booking.state}"></span>
+                –
+                <span th:text="${booking.pincode}"></span>
+            </p>
+
+            <hr>
+
+            <h3 class="h5">Booking Progress</h3>
+
+            <p th:if="${booking.assignedAt != null}">
+                <strong>Assigned At:</strong>
+                <span th:text="${booking.assignedAt}"></span>
+            </p>
+
+            <p th:if="${booking.completedAt != null}">
+                <strong>Completed At:</strong>
+                <span th:text="${booking.completedAt}"></span>
+            </p>
+
+            <p th:if="${booking.cancellationReason != null
+                        and !#strings.isEmpty(booking.cancellationReason)}">
+                <strong>Cancellation Reason:</strong>
+                <span th:text="${booking.cancellationReason}"></span>
+            </p>
+
+            <p class="text-secondary small">
+                Refresh this page to read the latest booking status.
+                Booking actions remain on your bookings page.
+            </p>
+        </div>
+    </div>
+
+</main>
+
+<div th:replace="~{footer :: footer}"></div>
+<div th:replace="~{includes :: scripts}"></div>
+
+</body>
+</html>

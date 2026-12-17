@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{includes :: head}"></head>
+
+<body>
+
+<div th:replace="~{home_menu :: mainmenu}"></div>
+
+<main class="container py-5">
+
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">Join ServiceConnect</h1>
+        <p class="text-secondary">
+            Choose how you would like to use our platform.
+        </p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+
+        <div class="col-md-5">
+            <div class="service-card text-center">
+                <div class="service-icon mx-auto mb-4">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+
+                <h3>I'm a Customer</h3>
+
+                <p class="text-secondary">
+                    Find skilled local workers and book
+                    services at your convenience.
+                </p>
+
+                <a th:href="@{/register/customer}"
+                   class="btn btn-teal rounded-pill px-4">
+                    Register as Customer
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="service-card text-center">
+                <div class="service-icon mx-auto mb-4">
+                    <i class="bi bi-tools"></i>
+                </div>
+
+                <h3>I'm a Service Provider</h3>
+
+                <p class="text-secondary">
+                    Register your skills, manage your
+                    availability and receive job assignments.
+                </p>
+
+				<a th:href="@{/register/worker}"
+				   class="btn btn-teal w-100">
+				    Register as Service Provider
+				</a>
+            </div>
+        </div>
+
+    </div>
+
+</main>
+
+<div th:replace="~{footer :: footer}"></div>
+<div th:replace="~{includes :: scripts}"></div>
+
+</body>
+</html>

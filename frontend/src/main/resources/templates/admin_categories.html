@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{includes :: head}"></head>
+
+<body>
+
+<div th:replace="~{admin_menu :: adminmenu}"></div>
+
+<main class="container py-5">
+
+    <h1 class="fw-bold mb-2">
+        Service Category Management
+    </h1>
+
+    <p class="text-secondary mb-4">
+        Manage the service types available on ServiceConnect.
+    </p>
+
+    <div th:if="${success}"
+         class="alert alert-success"
+         th:text="${success}">
+    </div>
+
+    <div th:if="${error}"
+         class="alert alert-danger"
+         th:text="${error}">
+    </div>
+
+    <!-- ADD CATEGORY -->
+    <div class="card border-0 shadow-sm rounded-4 mb-4">
+
+        <div class="card-body p-4">
+
+            <h2 class="h5">
+                Add Service Category
+            </h2>
+
+            <form th:action="@{/admin/categories}"
+                  method="post">
+
+                <input type="hidden"
+                       name="formToken"
+                       th:value="${formToken}">
+
+                <div class="row g-3">
+
+                    <div class="col-md-5">
+
+                        <label class="form-label">
+                            Category Name
+                        </label>
+
+                        <input class="form-control"
+                               name="categoryName"
+                               maxlength="100"
+                               placeholder="Example: Electrician"
+                               required>
+
+                    </div>
+
+                    <div class="col-md-7">
+
+                        <label class="form-label">
+                            Description
+                        </label>
+
+                        <input class="form-control"
+                               name="description"
+                               maxlength="255"
+                               placeholder="Describe this service">
+
+                    </div>
+
+                </div>
+
+                <button class="btn btn-teal mt-3"
+                        type="submit">
+                    Add Category
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- CATEGORY LIST -->
+    <h2 class="h4 mb-3">
+        Existing Categories
+    </h2>
+
+    <div th:if="${#lists.isEmpty(categories)}"
+         class="alert alert-info">
+        No categories have been created.
+    </div>
+
+    <div class="row g-3">
+
+        <div class="col-md-6"
+             th:each="category : ${categories}">
+
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between
+                                align-items-center mb-3">
+
+                        <h3 class="h5 mb-0">
+                            Category #
+                            <span th:text="${category.categoryId}">
+                                1
+                            </span>
+                        </h3>
+
+                        <span class="badge text-bg-success"
+                              th:if="${category.isActive}">
+                            ACTIVE
+                        </span>
+
+                        <span class="badge text-bg-secondary"
+                              th:if="${!category.isActive}">
+                            INACTIVE
+                        </span>
+
+                    </div>
+
+                    <form th:action="@{/admin/categories/{id}/update(id=${category.categoryId})}"
+                          method="post">
+
+                        <input type="hidden"
+                               name="formToken"
+                               th:value="${formToken}">
+
+                        <label class="form-label">
+                            Category Name
+                        </label>
+
+                        <input class="form-control mb-3"
+                               name="categoryName"
+                               th:value="${category.categoryName}"
+                               maxlength="100"
+                               required>
+
+                        <label class="form-label">
+                            Description
+                        </label>
+
+                        <textarea class="form-control mb-3"
+                                  name="description"
+                                  rows="2"
+                                  maxlength="255"
+                                  th:text="${category.description}"></textarea>
+
+                        <button type="submit"
+                                class="btn btn-outline-primary">
+                            Save Changes
+                        </button>
+
+                    </form>
+
+                    <hr>
+
+                    <form th:if="${category.isActive}"
+                          th:action="@{/admin/categories/{id}/status(id=${category.categoryId})}"
+                          method="post">
+
+                        <input type="hidden"
+                               name="formToken"
+                               th:value="${formToken}">
+
+                        <input type="hidden"
+                               name="active"
+                               value="false">
+
+                        <button type="submit"
+                                class="btn btn-outline-danger"
+                                onclick="return confirm('Deactivate this category?');">
+                            Deactivate
+                        </button>
+
+                    </form>
+
+                    <form th:if="${!category.isActive}"
+                          th:action="@{/admin/categories/{id}/status(id=${category.categoryId})}"
+                          method="post">
+
+                        <input type="hidden"
+                               name="formToken"
+                               th:value="${formToken}">
+
+                        <input type="hidden"
+                               name="active"
+                               value="true">
+
+                        <button type="submit"
+                                class="btn btn-outline-success">
+                            Activate
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+<div th:replace="~{footer :: footer}"></div>
+<div th:replace="~{includes :: scripts}"></div>
+
+</body>
+</html>

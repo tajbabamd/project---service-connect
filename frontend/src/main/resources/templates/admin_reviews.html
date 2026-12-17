@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{includes :: head}"></head>
+
+<body>
+
+<div th:replace="~{admin_menu :: adminmenu}"></div>
+
+<main class="container py-5">
+
+    <h1 class="fw-bold">
+        Worker Verification Management
+    </h1>
+
+    <p class="text-secondary mb-4">
+        Review identity documents before approving workers.
+    </p>
+
+    <div th:if="${success}"
+         class="alert alert-success"
+         th:text="${success}">
+    </div>
+
+    <div th:if="${error}"
+         class="alert alert-danger"
+         th:text="${error}">
+    </div>
+
+    <!-- DOCUMENT VERIFICATION -->
+    <section id="documents" class="mb-5">
+
+        <h2 class="h4 mb-3">
+            1. Pending Identity Documents
+        </h2>
+
+        <div th:if="${#lists.isEmpty(documents)}"
+             class="alert alert-info">
+            No documents awaiting verification.
+        </div>
+
+        <div class="row g-3">
+
+            <div class="col-md-6"
+                 th:each="doc : ${documents}">
+
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                    <div class="card-body p-4">
+
+                        <h5>
+                            Document #
+                            <span th:text="${doc.documentId}">1</span>
+                        </h5>
+
+                        <p>
+                            <strong>Worker ID:</strong>
+                            <span th:text="${doc.workerId}">1</span>
+                        </p>
+
+                        <p>
+                            <strong>Type:</strong>
+                            <span th:text="${doc.documentType}">
+                                AADHAAR
+                            </span>
+                        </p>
+
+                        <p>
+                            <strong>Status:</strong>
+                            <span th:text="${doc.documentStatus}">
+                                PENDING
+                            </span>
+                        </p>
+
+                        <a class="btn btn-outline-primary mb-3"
+                           th:href="@{/admin/documents/{id}/download(id=${doc.documentId})}">
+                            <i class="bi bi-download"></i>
+                            Download Document
+                        </a>
+
+                        <div class="d-flex flex-wrap gap-2">
+
+                            <form th:action="@{/admin/documents/{id}/verify(id=${doc.documentId})}"
+                                  method="post"
+                                  onsubmit="return confirm('Verify this document?');">
+
+                                <input type="hidden"
+                                       name="formToken"
+                                       th:value="${formToken}">
+
+                                <button class="btn btn-success"
+                                        type="submit">
+                                    Verify
+                                </button>
+
+                            </form>
+
+                            <form th:action="@{/admin/documents/{id}/reject(id=${doc.documentId})}"
+                                  method="post"
+                                  onsubmit="return confirm('Reject this document?');">
+
+                                <input type="hidden"
+                                       name="formToken"
+                                       th:value="${formToken}">
+
+                                <button class="btn btn-outline-danger"
+                                        type="submit">
+                                    Reject
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- WORKER REGISTRATIONS -->
+    <section id="workers">
+
+        <h2 class="h4 mb-3">
+            2. Pending Worker Registrations
+        </h2>
+
+        <div th:if="${#lists.isEmpty(workers)}"
+             class="alert alert-info">
+            No workers awaiting approval.
+        </div>
+
+        <div class="row g-3">
+
+            <div class="col-lg-6"
+                 th:each="worker : ${workers}">
+
+                <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                    <div class="card-body p-4">
+
+                        <h4 th:text="${worker.fullName}">
+                            Worker Name
+                        </h4>
+
+                        <p class="mb-1">
+                            <strong>ID:</strong>
+                            <span th:text="${worker.workerId}">1</span>
+                        </p>
+
+                        <p class="mb-1">
+                            <strong>Email:</strong>
+                            <span th:text="${worker.email}"></span>
+                        </p>
+
+                        <p class="mb-1">
+                            <strong>City:</strong>
+                            <span th:text="${worker.city}"></span>
+                        </p>
+
+                        <p class="mb-1">
+                            <strong>Experience:</strong>
+                            <span th:text="${worker.experienceYears}"></span>
+                            years
+                        </p>
+
+                        <p class="mb-2">
+                            <strong>Work Description:</strong>
+                            <span th:text="${worker.description}"></span>
+                        </p>
+
+                        <p>
+                            <strong>Status:</strong>
+                            <span th:text="${worker.verificationStatus}">
+                                PENDING
+                            </span>
+                        </p>
+
+                        <div class="alert alert-warning small">
+                            Verify at least one identity document
+                            before approving this worker.
+                        </div>
+
+                        <form th:action="@{/admin/workers/{id}/approve(id=${worker.workerId})}"
+                              method="post"
+                              class="mb-3"
+                              onsubmit="return confirm('Approve this worker?');">
+
+                            <input type="hidden"
+                                   name="formToken"
+                                   th:value="${formToken}">
+
+                            <button class="btn btn-success"
+                                    type="submit">
+                                Approve Worker
+                            </button>
+
+                        </form>
+
+                        <form th:action="@{/admin/workers/{id}/reject(id=${worker.workerId})}"
+                              method="post"
+                              onsubmit="return confirm('Reject this worker registration?');">
+
+                            <input type="hidden"
+                                   name="formToken"
+                                   th:value="${formToken}">
+
+                            <label class="form-label">
+                                Rejection Reason
+                            </label>
+
+                            <textarea class="form-control mb-2"
+                                      name="reason"
+                                      rows="2"
+                                      maxlength="255"
+                                      required
+                                      placeholder="Explain why registration is rejected"></textarea>
+
+                            <button type="submit"
+                                    class="btn btn-outline-danger">
+                                Reject Worker
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<div th:replace="~{footer :: footer}"></div>
+<div th:replace="~{includes :: scripts}"></div>
+
+</body>
+</html>

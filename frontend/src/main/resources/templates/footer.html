@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<footer th:fragment="footer"
+        class="text-white pt-5 pb-3"
+        style="background:#0b1f33">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-5">
+                <h4 class="fw-bold">
+                    <i class="bi bi-tools text-info me-2"></i>
+                    ServiceConnect
+                </h4>
+                <p class="text-white-50 mt-3">
+                    Making it easier for customers to find
+                    skilled local service professionals.
+                </p>
+            </div>
+
+            <div class="col-md-3">
+                <h6 class="fw-bold">Explore</h6>
+                <a class="d-block text-white-50 text-decoration-none mb-2"
+                   th:href="@{/}">Home</a>
+                <a class="d-block text-white-50 text-decoration-none mb-2"
+                   th:href="@{/#services}">Services</a>
+                <a class="d-block text-white-50 text-decoration-none mb-2"
+                   th:href="@{/#how-it-works}">How It Works</a>
+            </div>
+
+            <div class="col-md-4">
+                <h6 class="fw-bold">Get Started</h6>
+                <p class="text-white-50">
+                    Customer and worker registration
+                    will be available soon.
+                </p>
+            </div>
+        </div>
+
+        <hr class="border-secondary my-4">
+
+        <p class="text-white-50 text-center small mb-0">
+            &copy; 2026 ServiceConnect.
+            Built with Spring Boot, Thymeleaf and Bootstrap.
+        </p>
+    </div>
+</footer>
+
+</body>
+</html>
