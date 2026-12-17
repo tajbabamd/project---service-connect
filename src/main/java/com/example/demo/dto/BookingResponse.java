@@ -1,8 +1,9 @@
-
 package com.example.demo.dto;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+
+import com.example.demo.service.BookingPresentation;
 
 public class BookingResponse {
 
@@ -65,5 +66,17 @@ public class BookingResponse {
 
     public String getBookingStatus() {
         return bookingStatus;
+    }
+
+    public boolean isAppointmentEnded() {
+        return BookingPresentation.hasEnded(
+                bookingDate,
+                endTime);
+    }
+
+    public boolean isOverdue() {
+        return BookingPresentation.isOverdue(
+                bookingStatus,
+                isAppointmentEnded());
     }
 }

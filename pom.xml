@@ -93,13 +93,19 @@
 			<version>0.12.6</version>
 			<scope>runtime</scope>
 		</dependency>
-		
+
 		<!-- JWT JSON processing using Jackson | JSON support for JWT -->
 		<dependency>
 			<groupId>io.jsonwebtoken</groupId>
 			<artifactId>jjwt-jackson</artifactId>
 			<version>0.12.6</version>
 			<scope>runtime</scope>
+		</dependency>
+
+		<!--dependency for automated emails -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-mail</artifactId>
 		</dependency>
 	</dependencies>
 

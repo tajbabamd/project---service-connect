@@ -127,33 +127,22 @@ public class CustomerBookingServiceImpl
     }
 
     // STEP 8.3: View a specific booking
-    @Override
-    @Transactional(readOnly = true)
-    public BookingResponse getBooking(
-            Long userId, Long bookingId) {
 
-        Customer customer = getCustomer(userId);
+	@Override
+	@Transactional(readOnly = true)
+	public BookingResponse getBooking(
+	        Long userId, Long bookingId) {
+	
+	    Customer customer = getCustomer(userId);
+	
+	    Booking booking = getOwnedBooking(
+	            customer.getCustomerId(),
+	            bookingId
+	    );
+	
+	    return toResponse(booking);
+	}
 
-//        Booking booking = getOwnedBooking(
-//                customer.getCustomerId(), bookingId);
-        
-
-			Booking booking = bookingRepository
-			        .findByIdForUpdate(bookingId)
-			        .orElseThrow(() ->
-			                new NoSuchElementException(
-			                        "Booking not found"));
-			
-			if (!booking.getCustomer().getCustomerId()
-			        .equals(customer.getCustomerId())) {
-			
-			    throw new NoSuchElementException(
-			            "Booking not found");
-			}
-
-
-        return toResponse(booking);
-    }
 
     // STEP 8.3: Customer cancels a booking
     @Override
